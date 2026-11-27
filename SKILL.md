@@ -5,7 +5,7 @@ description: Route software development and prototype work through planning gate
 
 # Dev Delivery Routing
 
-**Status: aktif, revisi 5 (v5). Skill pendukung tercatat di pustaka skill; pemasangan ke agen OpenBot mengikuti penugasan dan harus diverifikasi saat runtime.**
+**Status: aktif. Skill pendukung sudah terpasang; pemasangan ke agen OpenBot mengikuti penugasan dan harus dibuktikan dari `skills-lock.json` serta uji pemicu runtime.**
 
 ## Kapan dipakai
 
@@ -18,7 +18,7 @@ Skill ini **sejajar** dengan `tridharma-office-routing`, bukan sub-prosesnya. HU
 - Akademik murni → `tridharma-office-routing` saja.
 - Dev murni (misalnya AgroWaste ERP, otomasi internal) → skill ini langsung.
 - Akademik dengan prototype → tridharma memberi kerangka riset (hipotesis terpisah dari requirement, batas synthetic-user, disiplin bukti), lalu menyerahkan eksekusi ke skill ini. Hasil dan buktinya dikembalikan ke tridharma untuk pencatatan dan klaim naskah.
-- Handoff dilakukan oleh HUGINN dengan mendelegasikan eksekusi ke agen dev (misalnya EITRI) yang memuat skill ini; agen akademik tidak perlu memuat skill ini secara lokal. Nyatakan handoff di brief penerima sebelum eksekusi dimulai.
+- Handoff dieksekusi oleh HUGINN dengan mendelegasikan ke agen dev (misalnya EITRI) yang memuat skill ini; agen akademik tidak perlu memuat skill ini secara lokal. Nyatakan handoff di brief penerima sebelum eksekusi dimulai, supaya agen akademik tidak mengira handoff mustahil hanya karena skill dev tidak ada di direktori sesinya.
 - Campuran → jalankan kedua jalur secara berurutan; nyatakan jalur mana yang memegang keputusan akhir.
 
 Aturan bersama tidak disalin ke sini: evidence level, laporan penyelesaian, dan SOP pencatatan Obsidian tetap mengacu ke `tridharma-office-routing` bagian *Second Brain documentation and checkpointing* dan *Completion report*.
@@ -30,9 +30,21 @@ Deskripsi frontmatter adalah kunci aktivasi, sedangkan HUGINN memutus jalur seca
 - Sinyal kode/repo/bug/deploy → router ini. Sinyal naskah/sitasi/Tri Dharma → `tridharma-office-routing`.
 - Prototype teknis murni → router ini lewat P0. Prototype untuk riset → tridharma memberi kerangka, lalu router ini menguasai P0–P2 dan G1–G6.
 - Jangan biarkan skill tahap tunggal (misalnya `superior-delivery`) memenangkan kecocokan pada brief handoff: deskripsi router harus menyebut bahwa ia menguasai **seluruh** rangkaian gerbang, bukan satu tahap. Perkuat deskripsi bila uji pemicu memilih skill tahap.
-- Uji pemicu di dalam OpenBot: kirim brief dev, brief prototype riset, dan brief handoff ke agen yang relevan, lalu bandingkan jalur yang dipilih dengan jalur yang diharapkan. Verifikasi dari jawaban dan jejak alat di OpenBot; jangan bergantung pada pengujian di luar OpenBot.
+- Uji pemicu dilakukan di OpenBot, bukan lewat `hermes -z`: kirim brief dev, brief prototype riset, dan brief handoff ke agen yang relevan, minta agen menyebut router yang benar-benar dipakai, lalu bandingkan dengan jalur yang diharapkan. Prosedur lengkap untuk uji pemicu, pembuktian versi, publikasi revisi, dan pemaketan repo bersama ada di `references/runtime-verification.md`.
 
 Saat user meminta review dahulu atau mengatakan untuk tidak menulis apa pun dulu, hasilkan draf/rencana dan berhenti. Pemasangan skill, perubahan konfigurasi, dan penulisan catatan baru dilakukan hanya setelah persetujuan eksplisit.
+
+## Gerbang gambar dan diagram
+
+Sebelum membuat atau memesan diagram arsitektur, flowchart, peta proses, atau visualisasi lain, jalankan `figure-intake-gate` dan catat spesifikasi satu baris `tujuan · tema · venue` di brief.
+
+- Sosmed, slide, atau penjelasan internal cepat → tema A (gelap, screen-first); panah lengkung boleh.
+- Jurnal, skripsi, paper, atau submission ke venue apa pun → tema B (figure cetak putih); panah siku, tanpa Bézier. Pakai referensi gaya figure jurnal di `academic-skill-adoption`.
+- Tujuan belum jelas → tanya; jangan memilih tema default untuk submission.
+
+Untuk tema B, ambil author guideline publisher tujuan sebelum menggambar, lalu catat URL dan tanggal akses. Cek penempatan caption, format dan dpi berkas, jenis dan ukuran font, warna/aksesibilitas, anonimitas, serta konvensi simbol flowchart. Bila guideline tidak mengatur bentuk simbol, pakai notasi konvensional (keputusan = belah ketupat, proses = persegi panjang, terminator = persegi panjang membundar) dan tandai sebagai asumsi, bukan aturan publisher. Guideline APJITM/UKM yang dicek 27 Nov 2026 mengatur caption tetapi tidak mengatur bentuk simbol.
+
+Diagram arsitektur atau peta proses masuk ke G2/G3 dengan spec card ini; HEIMDALL tetap review di G5. Jangan menyerahkan figure bertema gelap untuk paper, dan jangan mengklaim aturan publisher yang belum dibaca.
 
 ## Klasifikasi pekerjaan
 
@@ -43,7 +55,7 @@ Saat user meminta review dahulu atau mengatakan untuk tidak menulis apa pun dulu
 | Engineering spike | Eksperimen buang-buang untuk validasi teknis | P0 → P2; tidak otomatis jadi produksi |
 | Perbaikan kecil | Perubahan jelas, satu file, tanpa keputusan desain | Catatan scope ringkas → G4 → G5 → G6, dengan alasan tercatat |
 
-Prototype yang diserahkan oleh tridharma selalu diklasifikasikan **research prototype**, bukan engineering spike—kecuali user menyatakan eksperimen teknis buang-buang; jalurnya P0 → G1–G6 bila dipromosikan.
+Prototype yang diserahkan tridharma selalu diklasifikasikan **research prototype**, bukan engineering spike—kecuali user menyatakan eksperimen teknis buang-buang; jalurnya `P0 → G1–G6` bila dipromosikan. Perbaikan kecil satu file tanpa keputusan desain memakai `G4 → G5 → G6`, bukan `P0–P2`.
 
 Klasifikasi ini dilakukan **setelah router dipilih dan sebelum G1 atau P0**, lalu hasilnya dicatat di brief. G1 menghasilkan dokumen desain sebagai artefak pertama; persetujuan G1 terjadi sebelum artefak lanjutan (G2–G4) dibuat.
 
@@ -99,7 +111,7 @@ Pencatatan mengikuti SOP Obsidian yang dirujuk di atas; skill ini hanya menentuk
 
 Sebelum menyatakan selesai, cek: test relevan lulus; review independen hadir atau status `REVIEW PENDING` dinyatakan; bukti runtime tersedia; artefak dan catatan checkpoint dapat dibuka; perubahan dokumentasi sesuai; risiko dan next action tercantum. Jangan klaim deploy bila baru sampai tahap rencana atau scaffold.
 
-## Integrasi skill (rujukan; ketersediaan runtime diverifikasi)
+## Integrasi skill (terpasang di Hermes)
 
 | Tahap | Skill | Catatan |
 |---|---|---|
@@ -107,7 +119,7 @@ Sebelum menyatakan selesai, cek: test relevan lulus; review independen hadir ata
 | G4 | `writing-plans` | Terpasang |
 | G2 | `superior-architecture` | Terpasang lengkap dengan `references/` |
 | G3 | `superior-ui`, `superior-ux`, `odoo-view-spec` | Terpasang; untuk Odoo pakai `odoo-view-spec` |
-| Eksekusi | `test-driven-development`, `requesting-code-review`, `subagent-driven-development` | Sudah ada; `executing-plans` terpasang tetapi helper `scripts/sdd-workspace` dan `review-package` tidak ikut terpasang—pakai `subagent-driven-development` bila helper diperlukan |
+| Eksekusi | `test-driven-development`, `requesting-code-review`, `subagent-driven-development` | Sudah ada; `executing-plans` terpasang tetapi helper `scripts/sdd-workspace` dan `review-package` tidak ikut—pakai `subagent-driven-development` bila helper diperlukan |
 | G5 | `verification-before-completion` + review HEIMDALL | Terpasang |
 | G6 | `superior-delivery`, `docker-management` | Terpasang |
 

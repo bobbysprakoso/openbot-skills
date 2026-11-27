@@ -11,10 +11,31 @@ At the start of a matching task, read the current operating model and brief temp
 - `/home/bsp/OpenBot/Shared/AcademicOffice/templates/brief-tri-dharma.md`
 - For agent/skill routing, `/home/bsp/OpenBot/Shared/AcademicOffice/03-Agent-and-Skill-Routing.md`
 - For prototype/synthetic-user work, `/home/bsp/OpenBot/Shared/AcademicOffice/02-Research-Prototype-and-Synthetic-User-MVP.md`
+- For paper-lifecycle drafting, structuring, or rebuttal patterns, `references/paper-lifecycle-patterns.md`
+
+## Stop rule
+
+When the user asks for review first or says not to write anything yet, produce a draft or plan and stop. Skill installation, configuration changes, and new notes are made only after explicit approval.
 
 ## Classify the request
 
 Choose one or more: Education, Research, Community Service, Administrative Report, Research Prototype, or Synthetic-User Test. Capture output, topic/domain, audience, deadline, source types, available evidence, criteria for completion, and any required venue or protocol. Ask only for information that changes the work; otherwise state a safe assumption.
+
+## Figure and diagram intake
+
+Before producing or commissioning any figure, flowchart, architecture drawing, or process map, run `figure-intake-gate` and record the one-line spec `purpose · theme · venue` in the brief.
+
+- Social media, slide, or internal quick explainer → theme A (dark, screen-first); curved connectors are acceptable.
+- Journal, thesis, paper, or any venue submission → theme B (light print figure); use orthogonal connectors, no Bézier curves. Apply the journal figure style reference in `academic-skill-adoption`.
+- Unknown purpose → ask; do not default to a theme for a submission.
+
+For theme B, fetch the target publisher's current author guidelines before drawing and record URL plus access date. Check caption placement, file format and dpi, typeface and point size, colour/accessibility, anonymity, and any flowchart symbol convention. If the guide is silent on symbol shapes, use conventional notation (decision = diamond, process = rectangle, terminator = rounded rectangle) and label it as an assumption, never as a publisher requirement. The APJITM/UKM guide checked 27 Nov 2026 states caption rules but no symbol rule.
+
+Route figure work: academic figure → this router (SAGA drafts, HUGINN consolidates, HEIMDALL reviews); dev architecture or process diagram from a prototype → hand off to `dev-delivery-routing` with the same spec card. Do not deliver a dark-theme figure for a paper, and do not claim a publisher rule that was not read in the guideline.
+
+## Paper-lifecycle patterns
+
+For Research outputs that are a technical-paper Introduction, a benchmark/evaluation paper, or a reviewer rebuttal, load `references/paper-lifecycle-patterns.md` after classification. These are adapted checklists only: they do not replace the brief, source rules, evidence gates, or role routing. Keep the router thin — do not paste the full upstream skills into this file. The patterns derive from HKUSTDial/Supervisor-Skills under CC BY-NC-SA 4.0; keep that attribution and the non-commercial/share-alike status.
 
 ## Source rules
 
