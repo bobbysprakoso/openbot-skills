@@ -14,7 +14,7 @@ Empat skill routing yang dipakai bersama oleh agen OpenBot dan Hermes CLI. Paket
 |---|---|---|---|---|
 | `dev-delivery-routing` | v7 (revisi 7) | [README](dev-delivery-routing/README.md) | [`dev-delivery-routing/SKILL.md`](dev-delivery-routing/SKILL.md) | `584859a1a6d2803c0c72e79520f4f2ad2989776934a25357a167271b23ffdfbc` |
 | `tridharma-office-routing` | v13 (revisi 13) | [README](tridharma-office-routing/README.md) | [`tridharma-office-routing/SKILL.md`](tridharma-office-routing/SKILL.md) | `a5d4ee85a54286fe9115157f154eb96f135f4e9a1b383ca35a1fee8d142219b1` |
-| `book-authoring` | v1 | [README](book-authoring/README.md) | [`book-authoring/SKILL.md`](book-authoring/SKILL.md) | `f9c84f6f44cc22404f09947cbd305b05d25d115c04959daa74631836fb09b1c4` |
+| `book-authoring` | v1 | [README](book-authoring/README.md) | [`book-authoring/SKILL.md`](book-authoring/SKILL.md) | `1feed57ffb5c9b3236cb81accb254e0307fdd5dfe7a3d2c8945c8faff7219c5b` |
 | `figure-intake-gate` | v2 (`1.1.0`) | [README](figure-intake-gate/README.md) | [`figure-intake-gate/SKILL.md`](figure-intake-gate/SKILL.md) | `169c2d6514cd7c8f91edab8a4668059674161a9042c6e27181f67ededc44ba1b` |
 
 Setiap folder skill juga memuat berkas pendukung yang dirujuk dari `SKILL.md`:
