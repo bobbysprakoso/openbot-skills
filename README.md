@@ -1,10 +1,12 @@
+successfully downloaded text file (SHA: 8140593d791afd5f69e0a59f4adb04d27f8bd45c)
 # openbot-skills
 
-Tiga skill routing yang dipakai bersama oleh agen OpenBot dan Hermes CLI. Paket ini berisi **aturan proses**, bukan kode produksi.
+Empat skill routing yang dipakai bersama oleh agen OpenBot dan Hermes CLI. Paket ini berisi **aturan proses**, bukan kode produksi.
 
 - **[Panduan pemasangan di environment baru](INSTALL.md)**
 - **[dev-delivery-routing](dev-delivery-routing/README.md)** — jalur pengembangan perangkat lunak dan prototype
 - **[tridharma-office-routing](tridharma-office-routing/README.md)** — jalur kerja akademik Tri Dharma
+- **[book-authoring](book-authoring/README.md)** — sub-skill produksi buku akademik (Bahan Ajar, Referensi, Luaran Dosen/BKD)
 - **[figure-intake-gate](figure-intake-gate/README.md)** — gerbang cek sebelum diagram/figure dibuat
 
 ## Isi paket
@@ -12,7 +14,8 @@ Tiga skill routing yang dipakai bersama oleh agen OpenBot dan Hermes CLI. Paket 
 | Skill | Versi | Dokumentasi | Berkas aturan | Hash `SKILL.md` |
 |---|---|---|---|---|
 | `dev-delivery-routing` | v7 (revisi 7) | [README](dev-delivery-routing/README.md) | [`dev-delivery-routing/SKILL.md`](dev-delivery-routing/SKILL.md) | `584859a1a6d2803c0c72e79520f4f2ad2989776934a25357a167271b23ffdfbc` |
-| `tridharma-office-routing` | v7 (revisi 7) | [README](tridharma-office-routing/README.md) | [`tridharma-office-routing/SKILL.md`](tridharma-office-routing/SKILL.md) | `956fbb7b0ec116a3a79731c7cb8b00596a0dcaf5d65967180ccc18186a0f377f` |
+| `tridharma-office-routing` | v13 (revisi 13) | [README](tridharma-office-routing/README.md) | [`tridharma-office-routing/SKILL.md`](tridharma-office-routing/SKILL.md) | - |
+| `book-authoring` | v1 | [README](book-authoring/README.md) | [`book-authoring/SKILL.md`](book-authoring/SKILL.md) | - |
 | `figure-intake-gate` | v2 (`1.1.0`) | [README](figure-intake-gate/README.md) | [`figure-intake-gate/SKILL.md`](figure-intake-gate/SKILL.md) | `169c2d6514cd7c8f91edab8a4668059674161a9042c6e27181f67ededc44ba1b` |
 
 Setiap folder skill juga memuat berkas pendukung yang dirujuk dari `SKILL.md`:
@@ -47,6 +50,7 @@ Bahasa isi: `dev-delivery-routing` berbahasa Indonesia; `tridharma-office-routin
 | Paket awal | `tridharma-office-routing` v5 ditambahkan ke repo; README disusun ulang dari deskripsi satu skill menjadi deskripsi dua skill beserta hubungan handoff. |
 | v6 + gate | Kedua router mendapat gerbang gambar dan diagram; `figure-intake-gate` v1 ditambahkan. Review HEIMDALL: PASS. |
 | v7 + gate v2 | Acuan venue diubah: hanya guideline venue yang dikonfirmasi pengguna yang dipakai; APJITM/UKM menjadi contoh, bukan acuan utama. Review HEIMDALL: **PASS WITH LIMITATIONS** (runtime gate belum diuji, venue akhir belum dikonfirmasi). |
+| v13 + sub-skill buku | `tridharma-office-routing` mendapat klasifikasi baseline sebelum brainstorming, sub-routing Education (teaching-studio, teaching-simulator, book-authoring) dan Research (jurnal, prosiding, hibah, monograf), serta handoff + loop-back ke sub-skill `book-authoring` v1. |
 | Struktur repo | `dev-delivery-routing` dipindahkan dari akar repo ke folder sendiri; README utama dipringkas, README detail dibuat per skill, panduan pemasangan dipisah, dan dua berkas `references/` yang sebelumnya hanya ada di instalasi lokal ikut disertakan. |
 
 ## Lisensi
