@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: d4c8011ecfb01260bae110f4d0fc9e663c8de866)
 # tridharma-office-routing
 
 ← [README utama](../README.md) · [Panduan pemasangan](../INSTALL.md)
@@ -7,10 +8,11 @@
 | Field | Nilai |
 |---|---|
 | Nama | `tridharma-office-routing` |
-| Versi | v7 (menurut `.openbot/skills-lock.json`; `SKILL.md` tidak memuat penanda versi di dalam teks) |
+| Versi | v13 (2026-12-09) |
 | Jenis | Skill routing akademik |
 | Berkas utama | [`SKILL.md`](SKILL.md) |
 | Referensi | [`references/paper-lifecycle-patterns.md`](references/paper-lifecycle-patterns.md) — checklist Introduction, benchmark, rebuttal (CC BY-NC-SA 4.0) |
+| Sub-skill | [`book-authoring`](../book-authoring/README.md) — produksi buku akademik (Bahan Ajar, Referensi, Luaran Dosen/BKD) |
 | Bahasa | Inggris |
 | Status | Aktif; terpasang di HUGINN, SAGA, HEIMDALL, EITRI, MIMIR, dan agen Hermes (`agent-090e2653…`) |
 
@@ -21,6 +23,25 @@ Deskripsi frontmatter: *"Route lecturer work across education, research, and com
 Pada awal tugas yang cocok, baca model operasi dan templat brief di `AcademicOffice`: `01-Operating-Model.md`, `templates/brief-tri-dharma.md`, `03-Agent-and-Skill-Routing.md`, dan `02-Research-Prototype-and-Synthetic-User-MVP.md`.
 
 Pilih satu atau lebih: Education, Research, Community Service, Administrative Report, Research Prototype, atau Synthetic-User Test. Catat keluaran, topik/domain, audiens, deadline, jenis sumber, bukti yang tersedia, kriteria selesai, serta venue atau protokol yang diwajibkan. Tanya hanya informasi yang mengubah pekerjaan; selain itu nyatakan asumsi aman.
+
+**Klasifikasi adalah baseline utama sebelum brainstorming baru.** Bila klasifikasi tugas ambigu, konfirmasi ke pengguna sebelum menetapkannya.
+
+### Sub-routing Education
+
+- **Paket materi kuliah** (RPS/PDF/topik → slide `deckcraft`, glosarium, kuis formatif + rubrik, atau infografis konsep lewat `figure-intake-gate` tema A) → delegasikan ke **`teaching-studio`**.
+- **Media pembelajaran interaktif / simulator konsep** (satu halaman HTML/CSS/JS statis, client-side, tanpa login/DB/API/data PII mahasiswa) → delegasikan ke **`teaching-simulator`** (jalur ringan di luar `dev-delivery-routing` G1–G6). Bila butuh auth, database, API eksternal, atau data mahasiswa nyata, tolak dari jalur ringan dan serahkan ke `dev-delivery-routing`.
+- **Book authoring** (Buku Bahan Ajar, Buku Referensi, Buku Luaran Dosen/BKD) → delegasikan ke sub-skill **`book-authoring`**.
+
+### Sub-routing Research
+
+- **Jurnal** → alur submission jurnal (`references/paper-lifecycle-patterns.md`).
+- **Prosiding** → alur prosiding.
+- **Hibah penelitian** → alur grant-oriented.
+- **Monograf / buku sebagai luaran riset** → sub-skill `book-authoring`.
+
+### Handoff book authoring dan loop-back
+
+Bila deliverable berupa buku, delegasikan ke sub-skill **`book-authoring`**, yang menjalankan: premise/architecture (Book Writing) → drafting bab (Academic Chapter Writer / Content Writer) → prose pass (Better Writing) → review HEIMDALL → update stage (Book Pipeline / Second Brain). Setelah deliverable buku keluar dari draft, kendali kembali ke router ini untuk keputusan klasifikasi/submission berikutnya; sebelum brainstorming deliverable baru, jalankan ulang klasifikasi dengan konfirmasi pengguna bila ambigu.
 
 Sebelum figure, flowchart, atau peta proses dibuat, jalankan `figure-intake-gate` dan catat `purpose · theme · venue`. Paper memakai tema B (putih, panah siku) dan guideline publisher dicek lebih dulu; sosmed memakai tema A. Venue baru menjadi acuan setelah dikonfirmasi pengguna untuk submission ini; APJITM/UKM bukan acuan utama. Bila guideline tidak mengatur bentuk simbol, notasi konvensional adalah asumsi, bukan aturan publisher.
 
