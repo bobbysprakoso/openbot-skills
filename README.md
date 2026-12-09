@@ -14,8 +14,8 @@ Empat skill routing yang dipakai bersama oleh agen OpenBot dan Hermes CLI. Paket
 | Skill | Versi | Dokumentasi | Berkas aturan | Hash `SKILL.md` |
 |---|---|---|---|---|
 | `dev-delivery-routing` | v7 (revisi 7) | [README](dev-delivery-routing/README.md) | [`dev-delivery-routing/SKILL.md`](dev-delivery-routing/SKILL.md) | `584859a1a6d2803c0c72e79520f4f2ad2989776934a25357a167271b23ffdfbc` |
-| `tridharma-office-routing` | v13 (revisi 13) | [README](tridharma-office-routing/README.md) | [`tridharma-office-routing/SKILL.md`](tridharma-office-routing/SKILL.md) | - |
-| `book-authoring` | v1 | [README](book-authoring/README.md) | [`book-authoring/SKILL.md`](book-authoring/SKILL.md) | - |
+| `tridharma-office-routing` | v13 (revisi 13) | [README](tridharma-office-routing/README.md) | [`tridharma-office-routing/SKILL.md`](tridharma-office-routing/SKILL.md) | `2930fdfb31ed1ba70d320082aba17b62782c0d18e0e12fd9aebdda4071b326f7` |
+| `book-authoring` | v1 | [README](book-authoring/README.md) | [`book-authoring/SKILL.md`](book-authoring/SKILL.md) | `f9c84f6f44cc22404f09947cbd305b05d25d115c04959daa74631836fb09b1c4` |
 | `figure-intake-gate` | v2 (`1.1.0`) | [README](figure-intake-gate/README.md) | [`figure-intake-gate/SKILL.md`](figure-intake-gate/SKILL.md) | `169c2d6514cd7c8f91edab8a4668059674161a9042c6e27181f67ededc44ba1b` |
 
 Setiap folder skill juga memuat berkas pendukung yang dirujuk dari `SKILL.md`:
@@ -23,7 +23,7 @@ Setiap folder skill juga memuat berkas pendukung yang dirujuk dari `SKILL.md`:
 - `dev-delivery-routing/references/runtime-verification.md` — uji pemicu, pembuktian versi, publikasi revisi, pemaketan repo.
 - `tridharma-office-routing/references/paper-lifecycle-patterns.md` — checklist Introduction, benchmark, dan rebuttal (atribusi CC BY-NC-SA 4.0).
 
-Versi dan hash di atas berasal dari `.openbot/skills-lock.json` agen dan dicocokkan dengan berkas di disk. Pemasangan terverifikasi: `dev-delivery-routing` di HUGINN, EITRI, HEIMDALL; `tridharma-office-routing` di HUGINN, SAGA, HEIMDALL, EITRI, MIMIR, dan agen Hermes (`agent-090e2653…`); `figure-intake-gate` di HUGINN, SAGA, EITRI, HEIMDALL.
+Versi di atas mengikuti skill lokal yang terpasang; hash `SKILL.md` dihitung SHA-256 dari berkas yang ada di repo ini, bukan dari `.openbot/skills-lock.json`. Pemasangan terverifikasi: `dev-delivery-routing` di HUGINN, EITRI, HEIMDALL; `tridharma-office-routing` di HUGINN, SAGA, HEIMDALL, EITRI, MIMIR, dan agen Hermes (`agent-090e2653…`); `figure-intake-gate` di HUGINN, SAGA, EITRI, HEIMDALL.
 
 ## Hubungan dan handoff antar skill
 
