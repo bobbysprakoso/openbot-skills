@@ -1,4 +1,3 @@
-successfully downloaded text file (SHA: d4c8011ecfb01260bae110f4d0fc9e663c8de866)
 # tridharma-office-routing
 
 ← [README utama](../README.md) · [Panduan pemasangan](../INSTALL.md)

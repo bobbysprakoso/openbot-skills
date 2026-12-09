@@ -1,4 +1,3 @@
-successfully downloaded text file (SHA: cc3c74cdebce6cb38b00f57a565b7b6884edc2db)
 ---
 name: tridharma-office-routing
 description: Route lecturer work across education, research, and community service; choose source types, handoffs, and evidence gates. Use for academic outputs and research reports; hand off prototype execution to dev-delivery-routing.
@@ -27,7 +26,7 @@ Choose one or more: Education, Research, Community Service, Administrative Repor
 When a request is classified as **Education**, route by deliverable type:
 - **Course material package** (RPS/PDF/topic → `deckcraft` slides, glossary, formative quiz + rubric, or concept infographic via `figure-intake-gate` theme A) → delegate to **`teaching-studio`**.
 - **Interactive learning media / concept simulator** (1 standalone static HTML/CSS/JS page, client-side only, no login/DB/API/real student PII) → delegate to **`teaching-simulator`** (lightweight path outside `dev-delivery-routing` G1–G6). If it requires auth, database, external APIs, or real student data, reject from the lightweight path and hand off to `dev-delivery-routing`.
-- **Book authoring** (Buku Bahan Ajar, Buku Referensi, Buku Luaran Dosen/BKD) → delegate to **`book-authoring` sub-skill**.
+- **Book authoring** (Buku Bahan Ajar, Buku Referensi, Buku Luaran Dosen/BKD) → delegate to **`book-authoring`** sub-skill.
 
 ### Research sub-routing
 
@@ -39,7 +38,7 @@ When a request is classified as **Research**, route by output type:
 
 ### Book authoring handoff and loop-back
 
-When the deliverable is a book, delegate to **`book-authoring` sub-skill**, which runs: premise/architecture (Book Writing) → chapter drafting (Academic Chapter Writer / Content Writer) → prose pass (Better Writing) → HEIMDALL review → stage update (Book Pipeline / Second Brain). After the book deliverable leaves draft, return control to this router for the next classification / submission decision; before new brainstorming on the next deliverable, re-run classification with user confirmation when ambiguous.
+When the deliverable is a book, delegate to **`book-authoring`** sub-skill, which runs: premise/architecture (Book Writing) → chapter drafting (Academic Chapter Writer / Content Writer) → prose pass (Better Writing) → HEIMDALL review → stage update (Book Pipeline / Second Brain). After the book deliverable leaves draft, return control to this router for the next classification / submission decision; before new brainstorming on the next deliverable, re-run classification with user confirmation when ambiguous.
 
 ## Figure and diagram intake
 
