@@ -7,7 +7,7 @@
 | Field | Nilai |
 |---|---|
 | Nama | `tridharma-office-routing` |
-| Versi | v7 (menurut `.openbot/skills-lock.json`; `SKILL.md` tidak memuat penanda versi di dalam teks) |
+| Versi | v14 (menurut `.openbot/skills-lock.json`; `SKILL.md` tidak memuat penanda versi di dalam teks) |
 | Jenis | Skill routing akademik |
 | Berkas utama | [`SKILL.md`](SKILL.md) |
 | Referensi | [`references/paper-lifecycle-patterns.md`](references/paper-lifecycle-patterns.md) — checklist Introduction, benchmark, rebuttal (CC BY-NC-SA 4.0) |
@@ -23,6 +23,15 @@ Pada awal tugas yang cocok, baca model operasi dan templat brief di `AcademicOff
 Pilih satu atau lebih: Education, Research, Community Service, Administrative Report, Research Prototype, atau Synthetic-User Test. Catat keluaran, topik/domain, audiens, deadline, jenis sumber, bukti yang tersedia, kriteria selesai, serta venue atau protokol yang diwajibkan. Tanya hanya informasi yang mengubah pekerjaan; selain itu nyatakan asumsi aman.
 
 Sebelum figure, flowchart, atau peta proses dibuat, jalankan `figure-intake-gate` dan catat `purpose · theme · venue`. Paper memakai tema B (putih, panah siku) dan guideline publisher dicek lebih dulu; sosmed memakai tema A. Venue baru menjadi acuan setelah dikonfirmasi pengguna untuk submission ini; APJITM/UKM bukan acuan utama. Bila guideline tidak mengatur bentuk simbol, notasi konvensional adalah asumsi, bukan aturan publisher.
+
+Untuk tema B, router mewajibkan empat hal sebelum figure diserahkan (aturan lengkap ada di `figure-intake-gate` v3):
+
+1. **Venue terkonfirmasi dan spec card** dengan URL guideline serta tanggal akses.
+2. **Dua varian** yang ditampilkan berdampingan (maksimal empat untuk Figure 1 atau bila pengguna minta lebih banyak), tanpa menyebut mana yang terbaik.
+3. **Rencana semua display sebagai satu set** di `figures/display-plan.md` bila paper punya dua display atau lebih.
+4. **Status per display** `draft → picked → installed → accepted`; `installed` bukan `accepted`.
+
+Cacat cetak diperiksa pada PDF hasil ekspor dengan `figcheck.py` dan lebar slot yang benar, bila perkakasnya tersedia. Bila tidak tersedia, agen tidak memasangnya sendiri dan melaporkan bahwa cek tidak dijalankan.
 
 ## Aturan sumber
 
@@ -88,3 +97,4 @@ Laporkan apa yang dikerjakan, siapa yang mengerjakan, status, evidence level (`V
 - Overwrite HUGINN sudah dikonfirmasi pengguna dan diterapkan; salinan lama v5 disimpan sebagai cadangan di `cache/scratch`.
 - Verdict review independen HEIMDALL atas draf v6: **PASS** (sebelumnya PASS WITH CONDITIONS, dua kondisi sudah terpenuhi).
 - Perilaku handoff gabungan setelah pemasangan v7 belum diuji ulang; uji pemicu EITRI dan SAGA dilakukan sebelum pemasangan.
+- v14 (2026-12-18): bagian figure diganti pointer ringkas ke `figure-intake-gate` v3 (varian, rencana set, status display, cek cacat cetak). Dipasang ke HUGINN, SAGA, HEIMDALL, EITRI, MIMIR, Hermes. Review independen HEIMDALL atas v14: **REVIEW PENDING**. Uji runtime belum dijalankan.

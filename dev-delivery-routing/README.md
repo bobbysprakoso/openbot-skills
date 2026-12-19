@@ -7,7 +7,7 @@
 | Field | Nilai |
 |---|---|
 | Nama | `dev-delivery-routing` |
-| Versi | v7 (`revisi 7`) |
+| Versi | v11 (`revisi 11`) |
 | Jenis | Skill routing / proses |
 | Berkas utama | [`SKILL.md`](SKILL.md) |
 | Referensi | [`references/runtime-verification.md`](references/runtime-verification.md) — uji pemicu, versi, publikasi, pemaketan |
@@ -45,7 +45,7 @@ Prototype yang diserahkan oleh tridharma **selalu** diklasifikasikan `research p
 | `G3` UI spec (jika ada UI) | Spesifikasi view, state, aksesibilitas | User |
 | `G4` Writing-plans | Task kecil berisi path file, perubahan, langkah verifikasi | User (`go`) |
 | Eksekusi | TDD `RED→GREEN→REFACTOR`, code review per task | Test hijau, temuan blocking selesai |
-| `G5` Verifikasi | Bukti runtime + review independen | HEIMDALL; `REVIEW PENDING` bila belum ada |
+| `G5` Verifikasi | Bukti runtime + review independen | HEIMDALL — `independent-review` + `HEIMDALL-5STAGE-REVIEW-template.md`; `REVIEW PENDING` bila belum ada |
 | `G6` Rilis | CI/CD, changelog, rollback plan, Definition of Done | User |
 
 EITRI tidak menulis kode produksi sebelum `G4` disetujui. HEIMDALL hanya masuk di `G5` agar tetap independen. Setiap delegasi mencantumkan objective, input/path, operasi yang diizinkan dan dilarang, format keluaran, bukti, kriteria selesai, dan fallback bila provider gagal.
@@ -82,8 +82,8 @@ Sebelum dinyatakan selesai: test relevan lulus, review independen hadir atau `RE
 | `G4` | `writing-plans` | Terpasang |
 | Eksekusi | `test-driven-development`, `requesting-code-review`, `subagent-driven-development` | `executing-plans` terpasang tetapi helper tidak ikut; pakai `subagent-driven-development` bila helper diperlukan |
 | Sebelum figure | `figure-intake-gate` | Klasifikasi tujuan dan cek guideline publisher sebelum menggambar |
-| `G5` | `verification-before-completion` + review HEIMDALL | Terpasang |
-| `G6` | `superior-delivery`, `docker-management` | Terpasang |
+| `G5` | `independent-review` + `HEIMDALL-5STAGE-REVIEW-template.md` | 8 lensa goldfish (10 dispatch), resolve milik EITRI, lalu 5-check bukti; template dan aset upstream EGM ada di `Shared/AcademicOffice/templates/dev` |
+| `G6` | `superior-delivery`, `docker-management` | `superior-delivery` hanya fallback dan belum terpasang; jangan diandalkan sebelum dipasang. |
 
 Nama skill di tabel ini adalah rujukan; ketersediaan runtime tetap diverifikasi sebelum dipakai.
 
@@ -96,6 +96,7 @@ Nama skill di tabel ini adalah rujukan; ketersediaan runtime tetap diverifikasi 
 | v5 | Menegaskan handoff oleh HUGINN ke agen dev; agen akademik tidak perlu memuat skill dev secara lokal; prototype dari tridharma tetap `research prototype` dengan gerbang `P0 → G1–G6`. |
 | v6 | Menambahkan gerbang gambar dan diagram: jalankan `figure-intake-gate`, spesifikasi `tujuan · tema · venue`, tema A gelap-lengkung untuk sosmed/slide, tema B putih-siku untuk paper, serta kewajiban membaca guideline publisher sebelum menggambar. Diagram arsitektur/peta proses masuk ke `G2/G3`; HEIMDALL tetap review di `G5`. |
 | v7 | Acuan venue diubah: guideline resmi venue yang dikonfirmasi pengguna untuk submission ini; APJITM/UKM diturunkan menjadi contoh, bukan acuan utama. Venue belum dikonfirmasi membuat spec card ditahan. |
+| v11 | G5 diperjelas: dua mode (consolidated vs interactive), aturan loop EGM (settled/fixed/clean round/convergen/cap/turn-taking), peta nama subagent per lensa, dan tiga skill upstream di-vendor sebagai aset rujukan di `templates/dev/upstream/`. Klaim `superior-*` dibetulkan menjadi "ada di library Hermes, tidak terpasang". |
 
 ## Verifikasi dan batas
 

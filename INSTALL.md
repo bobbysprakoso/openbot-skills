@@ -1,6 +1,6 @@
 # Pemasangan di environment baru
 
-Panduan ini mengasumsikan repo sudah tersedia dan Anda menentukan sendiri agen atau direktori tujuan. Pasang **seluruh folder skill**, termasuk `references/`, bukan hanya `SKILL.md`.
+Panduan ini mengasumsikan repo sudah tersedia dan Anda menentukan sendiri agen atau direktori tujuan. Pasang **seluruh folder skill yang tercantum dalam repo ini**, termasuk `references/`, bukan hanya `SKILL.md`. `independent-review` adalah skill terpisah dari paket ini; tabel penempatan di bawah mendokumentasikan integrasi environment dan bukan artefak yang dapat dipasang dari repo ini.
 
 ## 1. Prasyarat dan clone
 
@@ -17,9 +17,9 @@ Gunakan tool OpenBot agar `.openbot/skills-lock.json` ikut terbarui. Menyalin be
 
 | Skill | `skillId` | Revisi |
 |---|---|---|
-| `dev-delivery-routing` | `local-skill-d2c2d0c4-f0df-4984-8c8a-d489d0b499ff` | 7 |
-| `tridharma-office-routing` | `local-skill-6521d52c-2781-4683-994d-6085875dd0d6` | 7 |
-| `figure-intake-gate` | `local-skill-3fc49312-bec1-4dec-8b9b-25e4023eb60f` | 2 |
+| `dev-delivery-routing` | `local-skill-d2c2d0c4-f0df-4984-8c8a-d489d0b499ff` | 11 |
+| `tridharma-office-routing` | `local-skill-6521d52c-2781-4683-994d-6085875dd0d6` | 14 |
+| `figure-intake-gate` | `local-skill-3fc49312-bec1-4dec-8b9b-25e4023eb60f` | 3 |
 
 Langkahnya:
 
@@ -28,18 +28,18 @@ Langkahnya:
 3. `install_local_skill` dengan `agentId`, `skillId`, dan `revision` dari tabel di atas.
 4. Periksa `.openbot/skills-lock.json` agen tersebut.
 
-Penempatan yang dipakai saat ini:
+Penempatan yang dipakai saat ini. `figure-intake-gate` ikut dipasang ke MIMIR karena ia sering menyiapkan bahan figure untuk SAGA, tetapi ia tidak menggambar.
 
-| Agen | dev | tridharma | gate |
-|---|---|---|---|
-| HUGINN | ✓ | ✓ | ✓ |
-| EITRI | ✓ | ✓ | ✓ |
-| HEIMDALL | ✓ | ✓ | ✓ |
-| SAGA | — | ✓ | ✓ |
-| MIMIR | — | ✓ | — |
-| Hermes (`agent-090e2653…`) | — | ✓ | — |
+| Agen | dev-delivery | tridharma | independent-review | gate |
+|---|---|---|---|---|
+| HUGINN | ✓ | ✓ | ✓ | ✓ |
+| EITRI | ✓ | ✓ | — (independensi) | ✓ |
+| HEIMDALL | ✓ | ✓ | ✓ | ✓ |
+| SAGA | — | ✓ | — | ✓ |
+| MIMIR | — | ✓ | — | ✓ |
+| Hermes (`agent-090e2653…`) | — | ✓ | — | — |
 
-`dev-delivery-routing` sengaja tidak dipasang ke agen akademik (SAGA, MIMIR); `tridharma-office-routing` dipasang ke agen akademik maupun agen dev karena aturannya dipakai saat riset dan handoff. Sesuaikan dengan penugasan environment Anda.
+`dev-delivery-routing` sengaja tidak dipasang ke agen akademik (SAGA, MIMIR) maupun Hermes: memasangnya di sana mengaburkan pemicu dan melanggar pemisahan jalur. MIMIR masuk jalur dev hanya lewat brief di G1–G2. `independent-review` sengaja tidak dipasang ke EITRI: penulis desain tidak boleh menjadi reviewer karyanya sendiri; EITRI menjalankan `egm-resolve`, bukan verdict.
 
 ### Fallback salin berkas
 
@@ -64,7 +64,7 @@ cp -r figure-intake-gate  ~/.hermes/skills/
 cp -r tridharma-office-routing ~/.hermes/skills/
 ```
 
-Di environment ini yang sudah terpasang di `~/.hermes/skills` adalah `dev-delivery-routing` dan `figure-intake-gate`; `tridharma-office-routing` tersedia di workspace agen OpenBot dan repo ini, jadi salin juga bila sesi Hermes memerlukannya. Pastikan struktur akhirnya seperti:
+Di environment ini `~/.hermes/skills` memuat `dev-delivery-routing`, `figure-intake-gate` v3, dan `tridharma-office-routing` v14. Perbarui salinan Hermes setiap kali revisi diterbitkan, karena direktori itu tidak ikut berubah lewat `install_local_skill` agen lain. Pastikan struktur akhirnya seperti:
 
 ```text
 ~/.hermes/skills/dev-delivery-routing/SKILL.md
@@ -87,9 +87,9 @@ sha256sum dev-delivery-routing/SKILL.md \
 Nilai yang diharapkan:
 
 ```text
-584859a1a6d2803c0c72e79520f4f2ad2989776934a25357a167271b23ffdfbc  dev-delivery-routing/SKILL.md
-956fbb7b0ec116a3a79731c7cb8b00596a0dcaf5d65967180ccc18186a0f377f  tridharma-office-routing/SKILL.md
-169c2d6514cd7c8f91edab8a4668059674161a9042c6e27181f67ededc44ba1b  figure-intake-gate/SKILL.md
+64a00a25a5ddbfc351ba0c032ea63dddb3cb6b2501227e5eef0723b62c361bcb  dev-delivery-routing/SKILL.md
+28f9f5b54c697340ef5f4998f1724766f40aebe51f6759b1a9adccda4c74f189  tridharma-office-routing/SKILL.md
+28750d98c51b3d89639277823a6a50d4c1992268957d88955be86e997733d43f  figure-intake-gate/SKILL.md
 ```
 
 Untuk OpenBot, periksa di `.openbot/skills-lock.json`: `version` dan `files["SKILL.md"]` harus sama dengan tabel di atas. Terakhir, lakukan uji pemicu runtime menurut [`dev-delivery-routing/references/runtime-verification.md`](dev-delivery-routing/references/runtime-verification.md). Keberadaan berkas atau lockfile **tidak** membuktikan sesi agen benar-benar memuat skill; hanya uji pemicu yang membuktikannya.
